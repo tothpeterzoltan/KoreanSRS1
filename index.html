@@ -3,47 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Koreai SRS Szótanuló &amp; Kikérdező (Google Drive Sync)</title>
+  <title>Koreai SRS Szótanuló</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Google Identity Services (GIS) SDK -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f8f7f4;
       --surface: #ffffff;
-      --surface-2: #eef2f9;
-      --border: #dce3f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --korean-accent: #4338ca;
-      --success: #16a34a;
-      --success-bg: rgba(22, 163, 74, 0.14);
-      --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.14);
-      --warning: #d97706;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --surface-2: #f1efeb;
+      --surface-hover: #e8e5df;
+      --border: rgba(24, 24, 23, 0.09);
+      --border-strong: rgba(24, 24, 23, 0.18);
+      --text: #181817;
+      --text-secondary: #54534f;
+      --text-muted: #6e6c67;
+      --accent: #c23b2a;
+      --accent-soft: rgba(194, 59, 42, 0.10);
+      --btn-primary-bg: #181817;
+      --btn-primary-text: #faf9f6;
+      --btn-primary-hover: #2d2c2a;
+      --success: #16803c;
+      --success-bg: rgba(22, 128, 60, 0.09);
+      --success-border: rgba(22, 128, 60, 0.42);
+      --danger: #c82829;
+      --danger-bg: rgba(200, 40, 41, 0.09);
+      --danger-border: rgba(200, 40, 41, 0.42);
+      --warning: #b4690e;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --inset-highlight: none;
+
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-kr: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.dark {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --surface-2: #1c253b;
-      --border: #2a3654;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --primary: #6366f1;
-      --primary-hover: #818cf8;
-      --korean-accent: #38bdf8;
-      --success: #22c55e;
-      --success-bg: rgba(34, 197, 94, 0.18);
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.18);
-      --warning: #f59e0b;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --bg: #141415;
+      --surface: #19191b;
+      --surface-2: #222225;
+      --surface-hover: #2a2a2e;
+      --border: rgba(237, 237, 237, 0.08);
+      --border-strong: rgba(237, 237, 237, 0.15);
+      --text: #ededed;
+      --text-secondary: #a1a1a6;
+      --text-muted: #85858b;
+      --accent: #e05a47;
+      --accent-soft: rgba(224, 90, 71, 0.13);
+      --btn-primary-bg: #ededed;
+      --btn-primary-text: #141415;
+      --btn-primary-hover: #d8d8da;
+      --success: #4cc38a;
+      --success-bg: rgba(76, 195, 138, 0.11);
+      --success-border: rgba(76, 195, 138, 0.44);
+      --danger: #e5484d;
+      --danger-bg: rgba(229, 72, 77, 0.11);
+      --danger-border: rgba(229, 72, 77, 0.44);
+      --warning: #d99b38;
+      --shadow-sm: none;
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     * {
@@ -54,31 +77,74 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.5;
       min-height: 100vh;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    button,
+    label.action-btn {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    label.action-btn:focus-visible,
+    .question-card:focus-visible,
+    .example-box:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .kr {
-      font-family: 'Noto Sans KR', sans-serif;
+      font-family: var(--font-kr);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    /* App Shell */
     .container {
-      max-width: 680px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 14px 40px;
+      padding: 16px 24px 64px;
     }
 
-    /* Mobile-first Viewport Quiz Area so question + 2x2 options + example + Next button fit on 1 phone screen */
+    /* Quiz Viewport: centered study stage on desktop, 1-screen fit on mobile */
     .quiz-viewport {
-      min-height: calc(100dvh - 16px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 16px;
+    }
+
+    .quiz-stage {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
     }
 
     /* Top Header Bar */
@@ -88,453 +154,742 @@
       justify-content: space-between;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 12px;
-      box-shadow: var(--shadow);
-      gap: 6px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-height: 56px;
+      box-shadow: var(--shadow-sm);
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-seal {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      flex-shrink: 0;
     }
 
     .day-badge {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      gap: 8px;
+      min-width: 0;
       flex-wrap: wrap;
     }
 
     .day-pill {
-      background: var(--primary);
-      color: #fff;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      white-space: nowrap;
     }
 
     .phase-pill {
-      background: var(--surface-2);
-      color: var(--korean-accent);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      white-space: nowrap;
     }
 
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
+      height: 36px;
       background: var(--surface-2);
-      color: var(--text);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
+      justify-content: center;
+      gap: 8px;
       white-space: nowrap;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease), opacity 140ms var(--ease);
     }
 
-    .icon-btn:active {
-      transform: scale(0.96);
+    .icon-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .icon-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .icon-btn-square {
+      width: 36px;
+      padding: 0;
+    }
+
+    .icon-btn .icon {
+      color: var(--text-muted);
+      transition: color 140ms var(--ease);
+    }
+
+    .icon-btn:hover:not(:disabled) .icon {
+      color: var(--text-secondary);
     }
 
     .icon-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--inset-highlight);
     }
 
-    .icon-btn.drive-ok {
-      border-color: var(--success);
-      color: var(--success);
+    .icon-btn.active .icon {
+      color: var(--accent);
     }
 
-    .icon-btn.drive-warn {
-      border-color: var(--warning);
-      color: var(--warning);
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
     }
 
-    /* Progress bar inside session */
+    .icon-btn.drive-ok .status-dot {
+      background: var(--success);
+    }
+
+    .icon-btn.drive-warn .status-dot {
+      background: var(--warning);
+    }
+
+    /* Session Progress */
     .session-bar-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
+      padding: 0 4px;
     }
 
     .session-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .session-scores {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
       color: var(--text-muted);
-      font-weight: 600;
+    }
+
+    .score-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .score-dot-ok {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .score-dot-err {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--danger);
     }
 
     .progress-track {
       width: 100%;
-      height: 6px;
+      height: 4px;
       background: var(--surface-2);
-      border-radius: 999px;
+      border-radius: 2px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--korean-accent));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-      width: 0%;
+      width: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 320ms var(--ease);
     }
 
     /* Question Card */
     .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 20px 24px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       position: relative;
       cursor: pointer;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .question-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .q-hint {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 13px;
+      line-height: 20px;
       color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: center;
+      font-weight: 400;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .q-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-tag {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
     }
 
     .hu-word {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: clamp(1.375rem, 3.2vw, 1.75rem);
+      line-height: 1.25;
+      font-weight: 500;
       color: var(--text);
-      margin: 2px 0;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      padding: 4px 0;
     }
 
+    /* Signature 3-step seal pips */
     .streak-dots {
       display: inline-flex;
-      gap: 5px;
-      margin-top: 4px;
+      gap: 4px;
       align-items: center;
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
     }
 
     .dot.filled {
-      background: var(--success);
-      border-color: var(--success);
-      box-shadow: 0 0 6px var(--success);
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
-    /* 2x2 Options Grid with 3x Korean Font Size & Highlighted Color */
+    /* 2x2 Options Grid — Hero Hangul Cards */
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 12px;
     }
 
     .option-btn {
+      min-width: 0;
       background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 10px;
-      min-height: 103px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      min-height: 120px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       text-align: center;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms var(--ease), border-color 140ms var(--ease), background-color 140ms var(--ease);
       user-select: none;
     }
 
-    .option-btn:active {
-      transform: scale(0.97);
+    .option-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
     }
 
-    /* Korean words in 3x relative visual prominence with highlighted accent color */
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
     .option-kr-main {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: clamp(1.81rem, 6.5vw, 2.63rem);
-      font-weight: 900;
-      color: var(--korean-accent);
-      line-height: 1.15;
+      font-family: var(--font-kr);
+      font-size: clamp(1.75rem, 5.8vw, 2.5rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
       word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .option-kr-sub {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: clamp(1.31rem, 4.5vw, 1.69rem);
-      font-weight: 700;
-      color: var(--korean-accent);
-      opacity: 0.88;
-      margin-top: 2px;
+      font-family: var(--font-kr);
+      font-size: clamp(1.125rem, 3.8vw, 1.375rem);
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .option-btn.correct {
-      border-color: var(--success) !important;
-      background-color: var(--success-bg) !important;
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
     }
 
-    .option-btn.correct .option-kr-main,
+    .option-btn.correct .option-kr-main {
+      color: var(--success);
+    }
+
     .option-btn.correct .option-kr-sub {
-      color: var(--success) !important;
+      color: var(--success);
+      opacity: 0.85;
     }
 
     .option-btn.wrong {
-      border-color: var(--danger) !important;
-      background-color: var(--danger-bg) !important;
+      border-color: var(--danger-border);
+      background-color: var(--danger-bg);
     }
 
-    .option-btn.wrong .option-kr-main,
+    .option-btn.wrong .option-kr-main {
+      color: var(--danger);
+    }
+
     .option-btn.wrong .option-kr-sub {
-      color: var(--danger) !important;
+      color: var(--danger);
+      opacity: 0.85;
     }
 
-    /* Example Sentence Box (Korean 2x size, Hungarian 1x size below) */
+    /* Example Sentence Card */
     .example-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 16px 20px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
-      min-height: 76px;
+      min-height: 96px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
       gap: 4px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), opacity 220ms var(--ease);
+    }
+
+    .example-box:not(.hidden-placeholder):hover {
+      border-color: var(--border-strong);
     }
 
     .example-box.hidden-placeholder {
-      opacity: 0.45;
+      background: transparent;
+      border-style: dashed;
+      box-shadow: none;
       cursor: default;
     }
 
     .example-kr {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: clamp(1.56rem, 5.5vw, 2.06rem); /* +25% megnövelt méret */
-      font-weight: 700;
+      font-family: var(--font-kr);
+      font-size: clamp(1.375rem, 4.6vw, 1.75rem);
+      font-weight: 500;
       color: var(--text);
-      line-height: 1.35;
+      line-height: 1.55;
+      letter-spacing: 0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .example-box.hidden-placeholder .example-kr {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .example-hu {
-      font-size: 0.88rem; /* 1x base size */
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .example-box.hidden-placeholder .example-hu {
+      font-size: 13px;
       color: var(--text-muted);
-      font-weight: 500;
     }
 
     .tts-badge {
-      font-size: 0.7rem;
-      color: var(--korean-accent);
-      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .tts-badge.visible {
+      display: inline-flex;
+    }
+
+    .tts-badge .icon {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
     }
 
     /* Next Button */
     .next-btn {
       width: 100%;
-      padding: 26px 18px;
-      min-height: 78px;
-      border-radius: 16px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 800;
+      height: 52px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 15px;
+      font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
-      transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .next-btn:hover:not(:disabled) {
+      background: var(--btn-primary-hover);
     }
 
     .next-btn:disabled {
-      opacity: 0.4;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-color: var(--border);
       cursor: not-allowed;
-      box-shadow: none;
     }
 
     .next-btn:not(:disabled):active {
       transform: scale(0.98);
     }
 
-    /* Dashboard Section (Below the fold on mobile) */
+    /* Dashboard Section */
     .dashboard-section {
-      margin-top: 26px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
     }
 
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 800;
+    .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 2px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .day-nav-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .stat-label {
-      font-size: 0.74rem;
+      font-size: 13px;
+      line-height: 20px;
       color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-weight: 400;
     }
 
     .stat-value {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 500;
       color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-value.accent {
+      color: var(--accent);
     }
 
     .stat-sub {
-      font-size: 0.72rem;
-      color: var(--korean-accent);
-      font-weight: 600;
-      margin-top: 2px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .dashboard-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
     }
 
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .panel-card h3 {
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 500;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Ranked Hard Words List with proportional error bars */
     .hard-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
+    }
+
+    .hard-empty {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
+      padding: 12px 0;
     }
 
     .hard-item {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 72px 104px;
       align-items: center;
-      background: var(--surface-2);
+      gap: 12px;
+      min-height: 44px;
       padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .hard-item-words {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .hard-item-kr {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 700;
-      color: var(--korean-accent);
-      font-size: 1rem;
-    }
-
-    .file-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .action-btn {
-      background: var(--surface-2);
+      font-family: var(--font-kr);
+      font-weight: 600;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
+      font-size: 15px;
+      line-height: 22px;
+      word-break: keep-all;
     }
 
-    .action-btn:hover {
-      border-color: var(--primary);
+    .hard-item-hu {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .action-btn.primary-outline {
-      border-color: var(--primary);
-      color: var(--korean-accent);
+    .hard-bar-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
     }
 
+    .hard-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .hard-item-metrics {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-secondary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .hard-item-lapses {
+      color: var(--accent);
+      margin-left: 8px;
+    }
+
+    /* Drive Status Table */
     .drive-status-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.78rem;
+      border-radius: 8px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 8px;
     }
 
     .drive-status-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 12px;
+      line-height: 16px;
     }
 
     .drive-status-label {
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 400;
+      flex-shrink: 0;
     }
 
     .drive-status-val {
-      font-weight: 700;
-      color: var(--text);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 400;
+      color: var(--text-secondary);
       text-align: right;
+      word-break: break-word;
+    }
+
+    .drive-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4px 0;
     }
 
     .badge-ok {
@@ -549,23 +904,70 @@
       color: var(--warning);
     }
 
+    .drive-note {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
+    }
+
+    .file-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      min-height: 40px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .action-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .action-btn .icon {
+      color: var(--text-muted);
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
+      transform: translateX(-50%) translateY(16px);
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--primary);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      border: 1px solid var(--border-strong);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      box-shadow: var(--shadow-float);
       z-index: 999;
       opacity: 0;
-      transition: all 0.25s ease;
-      max-width: 92vw;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+      max-width: calc(100vw - 32px);
       text-align: center;
     }
 
@@ -577,165 +979,362 @@
     input[type="file"] {
       display: none;
     }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .dashboard-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 8px 12px 40px;
+      }
+
+      /* 1-screen mobile quiz viewport: question + 2x2 options + example + Next fit on 1 phone screen */
+      .quiz-viewport {
+        min-height: calc(100dvh - 16px);
+        justify-content: flex-start;
+        gap: 12px;
+      }
+
+      .quiz-stage {
+        padding-top: 0;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .topbar {
+        padding: 8px 12px;
+        min-height: 48px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .topbar-left {
+        gap: 8px;
+      }
+
+      .brand,
+      .topbar-divider {
+        display: none;
+      }
+
+      .phase-pill {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .top-controls {
+        gap: 4px;
+        margin-left: auto;
+      }
+
+      .icon-btn {
+        height: 32px;
+        padding: 0 8px;
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      .icon-btn-square {
+        width: 32px;
+        padding: 0;
+      }
+
+      .session-bar-wrap {
+        gap: 4px;
+        padding: 0 2px;
+      }
+
+      .session-meta {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .question-card {
+        padding: 16px;
+      }
+
+      .q-header {
+        margin-bottom: 8px;
+      }
+
+      .q-hint {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .options-grid {
+        gap: 8px;
+      }
+
+      .option-btn {
+        padding: 16px 12px;
+        min-height: 108px;
+      }
+
+      .example-box {
+        padding: 12px 16px;
+        min-height: 88px;
+      }
+
+      .next-btn {
+        height: 52px;
+        margin-top: auto;
+      }
+
+      .dashboard-section {
+        margin-top: 32px;
+        padding-top: 24px;
+        gap: 16px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-value {
+        font-size: 24px;
+      }
+
+      .panel-card {
+        padding: 16px;
+      }
+
+      .hard-item {
+        grid-template-columns: minmax(0, 1fr) 92px;
+        gap: 8px;
+      }
+
+      .hard-bar-track {
+        display: none;
+      }
+
+      .panel-card {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .file-actions {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- MOBILE 1-SCREEN QUIZ VIEWPORT -->
+    <!-- QUIZ VIEWPORT (1-screen fit on mobile, focused stage on desktop) -->
     <div class="quiz-viewport">
       <!-- Top Bar -->
-      <div class="topbar">
-        <div class="day-badge">
-          <span class="day-pill" id="dayBadge">1. NAP</span>
-          <span class="phase-pill" id="phaseBadge">1. Fázis: Napi 10 új</span>
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand">
+            <span class="brand-seal" aria-hidden="true"></span>
+            <span>Koreai SRS</span>
+          </div>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <div class="day-badge">
+            <span class="day-pill" id="dayBadge">1. nap</span>
+            <span class="phase-pill" id="phaseBadge">1. fázis · Napi 10 új</span>
+          </div>
         </div>
         <div class="top-controls">
-          <button class="icon-btn drive-warn" id="googleAuthBtn" title="Google Drive bejelentkezés / szinkronizálás">
-            ☁️ <span id="googleAuthLabel">Drive Belépés</span>
+          <button class="icon-btn drive-warn" id="googleAuthBtn" title="Google Drive bejelentkezés és szinkronizálás">
+            <span class="status-dot" aria-hidden="true"></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span id="googleAuthLabel">Drive belépés</span>
           </button>
-          <button class="icon-btn" id="voiceToggleBtn" title="Csak koreai hang / Magyar + Koreai hang">
-            🔊 <span id="voiceToggleLabel">HU+KR</span>
+          <button class="icon-btn" id="voiceToggleBtn" title="Csak koreai hang / Magyar + koreai hang">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="voiceToggleLabel">HU+KR</span>
           </button>
-          <button class="icon-btn" id="themeToggleBtn" title="Sötét / Világos mód">
-            🌙
+          <button class="icon-btn icon-btn-square" id="themeToggleBtn" title="Sötét / világos mód" aria-label="Téma váltása">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
         </div>
-      </div>
+      </header>
 
-      <!-- Session Progress -->
-      <div class="session-bar-wrap">
-        <div class="session-meta">
-          <span id="queueInfo">Napi cél: 0 / 10 szó rögzítve</span>
-          <span id="scoreInfo">Ma: ✅ 0 | ❌ 0</span>
+      <main class="quiz-stage">
+        <!-- Session Progress -->
+        <div class="session-bar-wrap">
+          <div class="session-meta">
+            <span id="queueInfo" style="font-variant-numeric: tabular-nums;">Napi cél: 0 / 10 szó (3× helyes)</span>
+            <span id="scoreInfo" class="session-scores">
+              <span class="score-item"><span class="score-dot-ok" aria-hidden="true"></span><span id="scoreOkCount">0</span></span>
+              <span class="score-item"><span class="score-dot-err" aria-hidden="true"></span><span id="scoreErrCount">0</span></span>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sessionProgressFill"></div>
+          </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="sessionProgressFill"></div>
+
+        <!-- Question Card (Hungarian prompt + TTS replay on click) -->
+        <div class="question-card" id="questionCard" role="button" tabindex="0" title="Kattints a felolvasáshoz">
+          <div class="q-header">
+            <div class="q-hint">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Válaszd ki a koreai megfelelőt</span>
+            </div>
+            <div class="q-meta-right">
+              <div class="streak-dots" id="streakDots" title="Hányszor kell még egymás után eltalálni"></div>
+              <span class="rank-tag" id="wordRankTag">#1</span>
+            </div>
+          </div>
+          <div class="hu-word" id="huPrompt">Betöltés</div>
         </div>
-      </div>
 
-      <!-- Question Card (Hungarian prompt + TTS replay on click) -->
-      <div class="question-card" id="questionCard" title="Kattints a felolvasáshoz">
-        <div class="q-hint">
-          <span>🔊 Válaszd ki a koreai megfelelőt</span>
-          <span id="wordRankTag">#1</span>
+        <!-- 2x2 Answer Grid -->
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- Example Sentence Card (Korean + Hungarian below) -->
+        <div class="example-box hidden-placeholder" id="exampleBox" role="button" tabindex="0" title="Kattints a mondat újbóli felolvasásához">
+          <div class="example-kr" id="exampleKr" lang="hu">Válassz egy koreai szót</div>
+          <div class="example-hu" id="exampleHu">A válasz után megjelenik a példamondat és elindul a kiejtés</div>
+          <div class="tts-badge" id="ttsHintBadge">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Koppints bármelyik szóra vagy a mondatra a hanghoz</span>
+          </div>
         </div>
-        <div class="hu-word" id="huPrompt">Betöltés...</div>
-        <div class="streak-dots" id="streakDots" title="Hányszor kell még egymás után eltalálni"></div>
-      </div>
 
-      <!-- 2x2 Answer Grid -->
-      <div class="options-grid" id="optionsGrid"></div>
-
-      <!-- Example Sentence Card (Korean 2x + Hungarian 1x) -->
-      <div class="example-box hidden-placeholder" id="exampleBox" title="Kattints a mondat újbóli felolvasásához">
-        <div class="example-kr kr" id="exampleKr">Válassz egy választ a példamondathoz...</div>
-        <div class="example-hu" id="exampleHu">A válaszadás után itt jelenik meg a kontextus és a kiejtés.</div>
-        <div class="tts-badge" id="ttsHintBadge" style="display:none;">🔊 Kattints bármelyik koreai szóra vagy a mondatra a meghallgatáshoz</div>
-      </div>
-
-      <!-- Next Button -->
-      <button class="next-btn" id="nextBtn" disabled>Tovább a következő szóra →</button>
+        <!-- Next Button -->
+        <button class="next-btn" id="nextBtn" disabled>
+          <span>Következő szó</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </main>
     </div>
 
-    <!-- DASHBOARD & FILE SYNC (Scroll down on mobile) -->
-    <div class="dashboard-section">
-      <div class="section-title">
-        <span>📊 Tanulási Statisztika &amp; SRS Dashboard</span>
-        <div style="display:flex; gap:6px; align-items:center;">
+    <!-- DASHBOARD & FILE SYNC -->
+    <section class="dashboard-section" aria-label="Haladás és statisztika">
+      <div class="section-header">
+        <h2 class="section-title">Haladás és statisztika</h2>
+        <div class="day-nav-controls">
           <button class="icon-btn" id="prevDayBtn" title="Előző tanulási napra lépés (előző 10 szó)">
-            ⏮️ Előző nap
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Előző nap</span>
           </button>
           <button class="icon-btn" id="advanceDayBtn" title="Következő tanulási nap indítása (következő 10 szó)">
-            ⏭️ Következő nap
+            <span>Következő nap</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Tanulási napok száma</div>
+          <div class="stat-label">Tanulási napok</div>
           <div class="stat-value" id="statDays">1 nap</div>
-          <div class="stat-sub" id="statDayScope">Aktuális blokk: 1–10. szó</div>
+          <div class="stat-sub" id="statDayScope">1. lecke · 1–10. szó</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Kikérdezett szavak</div>
           <div class="stat-value" id="statAsked">0 / 0</div>
-          <div class="stat-sub">Ma / Összesen</div>
+          <div class="stat-sub">Ma / összesen</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Teljesen megtanult szavak</div>
-          <div class="stat-value" id="statMastered">0 db</div>
-          <div class="stat-sub" id="statTotalVocab">250 beépített szóból</div>
+          <div class="stat-label">Megtanult szavak</div>
+          <div class="stat-value" id="statMastered">0</div>
+          <div class="stat-sub" id="statTotalVocab">250 szóból</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Tanulási hatékonyság</div>
-          <div class="stat-value" id="statEfficiency">0%</div>
-          <div class="stat-sub" id="statAvgSpeed">Átl. válaszidő: - mp</div>
+          <div class="stat-label">Pontosság</div>
+          <div class="stat-value accent" id="statEfficiency">0%</div>
+          <div class="stat-sub" id="statAvgSpeed">Átlagidő: —</div>
         </div>
       </div>
 
-      <!-- Most Repeated / Hardest Words -->
-      <div class="panel-card">
-        <h3>🔥 Legtöbbet ismételt / legnehezebb szavak</h3>
-        <div class="hard-list" id="hardWordsList">
-          <div style="font-size:0.82rem; color:var(--text-muted);">Még nincs elég adat. Kezdd el a gyakorlást!</div>
+      <div class="dashboard-columns">
+        <!-- Most Repeated / Hardest Words -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Nehéz szavak</h3>
+            <span class="panel-meta" id="hardWordsMeta">Hibaarány</span>
+          </div>
+          <div class="hard-list" id="hardWordsList">
+            <div class="hard-empty">Még nincs elég adat a rangsorhoz</div>
+          </div>
+        </div>
+
+        <!-- Google Drive REST API v3 & Local File Sync -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Google Drive és adatfájlok</h3>
+            <button class="icon-btn" id="reloadDriveBtn" title="Fájlok újbóli betöltése a Google Drive-ról">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>Frissítés</span>
+            </button>
+          </div>
+
+          <div class="drive-status-box">
+            <div class="drive-status-row">
+              <span class="drive-status-label">Fiók</span>
+              <span class="drive-status-val" id="driveUserStatus">tothpeterzoltan@gmail.com (nincs belépve)</span>
+            </div>
+            <div class="drive-status-row">
+              <span class="drive-status-label">Szinkron</span>
+              <span class="drive-status-val badge-pending" id="driveSyncState">Várakozás hitelesítésre</span>
+            </div>
+            <hr class="drive-divider">
+            <div class="drive-status-row">
+              <span class="drive-status-label">Betöltött szókincs</span>
+              <span class="drive-status-val" id="loadedVocabInfo">—</span>
+            </div>
+            <div class="drive-status-row">
+              <span class="drive-status-label">Betöltött státusz</span>
+              <span class="drive-status-val" id="loadedStatusInfo">—</span>
+            </div>
+            <hr class="drive-divider">
+            <div class="drive-status-row">
+              <span class="drive-status-label">Mentett szókincs</span>
+              <span class="drive-status-val" id="savedVocabInfo">—</span>
+            </div>
+            <div class="drive-status-row">
+              <span class="drive-status-label">Mentett státusz</span>
+              <span class="drive-status-val" id="savedStatusInfo">—</span>
+            </div>
+          </div>
+
+          <p class="drive-note">
+            A program minden megválaszolt szó után automatikusan felülírja mindkét fájlt a Google Drive-on. Az alábbi gombokkal kézi mentést és helyi másolatot is indíthatsz.
+          </p>
+
+          <div class="file-actions">
+            <button class="action-btn" id="exportCsvBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Szókincs mentése</span>
+            </button>
+            <label class="action-btn" for="importCsvInput" tabindex="0">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>Helyi CSV betöltése</span>
+            </label>
+            <input type="file" id="importCsvInput" accept=".csv,.txt" />
+
+            <button class="action-btn" id="exportStatusBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Státusz mentése</span>
+            </button>
+            <label class="action-btn" for="importStatusInput" tabindex="0">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>Helyi JSON betöltése</span>
+            </label>
+            <input type="file" id="importStatusInput" accept=".json" />
+          </div>
         </div>
       </div>
-
-      <!-- Google Drive REST API v3 & Local File Sync -->
-      <div class="panel-card">
-        <h3>
-          <span>☁️ Google Drive Szinkronizáció &amp; Adatfájlok</span>
-          <button class="icon-btn" id="reloadDriveBtn" title="Fájlok újbóli betöltése a Google Drive-ról">🔄 Betöltés Drive-ról</button>
-        </h3>
-
-        <div class="drive-status-box">
-          <div class="drive-status-row">
-            <span class="drive-status-label">Felhasználó:</span>
-            <span class="drive-status-val" id="driveUserStatus">tothpeterzoltan@gmail.com (Nincs belépve)</span>
-          </div>
-          <div class="drive-status-row">
-            <span class="drive-status-label">Szinkron állapot:</span>
-            <span class="drive-status-val badge-pending" id="driveSyncState">Várakozás Google hitelesítésre...</span>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:3px 0;">
-          <div class="drive-status-row">
-            <span class="drive-status-label">📥 Betöltött szókincsfájl:</span>
-            <span class="drive-status-val" id="loadedVocabInfo">-</span>
-          </div>
-          <div class="drive-status-row">
-            <span class="drive-status-label">📥 Betöltött státuszfájl:</span>
-            <span class="drive-status-val" id="loadedStatusInfo">-</span>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:3px 0;">
-          <div class="drive-status-row">
-            <span class="drive-status-label">💾 Kimentett szókincsfájl:</span>
-            <span class="drive-status-val" id="savedVocabInfo">-</span>
-          </div>
-          <div class="drive-status-row">
-            <span class="drive-status-label">💾 Kimentett státuszfájl:</span>
-            <span class="drive-status-val" id="savedStatusInfo">-</span>
-          </div>
-        </div>
-
-        <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">
-          A program <strong>minden egyes szó kikérdezése után automatikusan</strong> felülírja mindkét fájlt a Google Drive-on. A lenti gombokkal bármikor manuálisan is elindíthatod a mentést (helyi biztonsági másolattal együtt).
-        </p>
-
-        <div class="file-actions">
-          <button class="action-btn primary-outline" id="exportCsvBtn">☁️ Szófájl mentése (Drive + CSV)</button>
-          <label class="action-btn primary-outline" for="importCsvInput">⬆️ Helyi CSV betöltése</label>
-          <input type="file" id="importCsvInput" accept=".csv,.txt" />
-
-          <button class="action-btn" id="exportStatusBtn">☁️ Státusz mentése (Drive + JSON)</button>
-          <label class="action-btn" for="importStatusInput">⬆️ Helyi JSON betöltése</label>
-          <input type="file" id="importStatusInput" accept=".json" />
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 
-  <div class="toast" id="toast">Mentve!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Mentve</div>
 
   <script>
     // =========================================================================
@@ -796,8 +1395,8 @@
             const authBtn = document.getElementById("googleAuthBtn");
             authBtn.classList.remove("drive-warn");
             authBtn.classList.add("drive-ok");
-            document.getElementById("googleAuthLabel").textContent = "Drive Aktív";
-            document.getElementById("driveUserStatus").textContent = `${TARGET_USER_EMAIL} (Hitelesítve ✅)`;
+            document.getElementById("googleAuthLabel").textContent = "Drive aktív";
+            document.getElementById("driveUserStatus").textContent = `${TARGET_USER_EMAIL} (hitelesítve)`;
 
             if (pendingActionAfterAuth) {
               const action = pendingActionAfterAuth;
@@ -807,14 +1406,14 @@
               await loadAllFromGoogleDrive();
             }
           } else {
-            updateDriveStatusUI("❌ Sikertelen Google hitelesítés", "badge-err");
-            showToast("❌ Sikertelen Google belépés.");
+            updateDriveStatusUI("Sikertelen Google hitelesítés", "badge-err");
+            showToast("Sikertelen Google belépés");
           }
         },
         error_callback: (err) => {
           console.error("GIS Error:", err);
-          updateDriveStatusUI(`❌ Hitelesítési hiba (${err.type || "popup"})`, "badge-err");
-          showToast("⚠️ Kattints a 'Drive Belépés' gombra a felugró ablak engedélyezéséhez.");
+          updateDriveStatusUI(`Hitelesítési hiba (${err.type || "popup"})`, "badge-err");
+          showToast("Kattints a Drive belépés gombra a felugró ablak engedélyezéséhez");
         }
       });
 
@@ -824,7 +1423,7 @@
 
     function requestGoogleAuth(interactive = true, afterCallback = null) {
       if (!tokenClient) {
-        showToast("⏳ Google szolgáltatás betöltése...");
+        showToast("Google szolgáltatás betöltése");
         return;
       }
       if (afterCallback) {
@@ -837,7 +1436,7 @@
         });
       } catch (e) {
         console.warn("Auto auth blocked, awaiting user click:", e);
-        updateDriveStatusUI("Kattints a 'Drive Belépés' gombra a szinkronizáláshoz", "badge-pending");
+        updateDriveStatusUI("Kattints a Drive belépés gombra", "badge-pending");
       }
     }
 
@@ -875,7 +1474,7 @@
         return;
       }
 
-      updateDriveStatusUI("⏳ Fájlok letöltése a Google Drive-ról...", "badge-pending");
+      updateDriveStatusUI("Fájlok letöltése a Drive-ról", "badge-pending");
       let vocabLoadedOk = false;
       let statusLoadedOk = false;
 
@@ -895,7 +1494,7 @@
         }
       } catch (err) {
         console.error("Vocab Drive load error:", err);
-        document.getElementById("loadedVocabInfo").textContent = "❌ Betöltési hiba";
+        document.getElementById("loadedVocabInfo").textContent = "Betöltési hiba";
       }
 
       // 2. Load Status JSON from Google Drive
@@ -918,7 +1517,7 @@
         }
       } catch (err) {
         console.error("Status Drive load error:", err);
-        document.getElementById("loadedStatusInfo").textContent = "❌ Betöltési hiba / üres fájl";
+        document.getElementById("loadedStatusInfo").textContent = "Betöltési hiba vagy üres fájl";
       }
 
       checkCalendarDayRollover();
@@ -933,14 +1532,14 @@
       }
 
       if (vocabLoadedOk && statusLoadedOk) {
-        updateDriveStatusUI(`✅ Sikeres betöltés (${vocabList.length} szó + státusz)`, "badge-ok");
-        showToast(`✅ Google Drive betöltve! (${vocabList.length} szó)`);
+        updateDriveStatusUI(`Betöltve (${vocabList.length} szó és státusz)`, "badge-ok");
+        showToast(`Google Drive betöltve (${vocabList.length} szó)`);
       } else if (vocabLoadedOk) {
-        updateDriveStatusUI(`⚠️ Szókincs betöltve (${vocabList.length} szó), státusz alapértelmezett`, "badge-pending");
-        showToast(`⚠️ Szókincs betöltve, a Drive státuszfájl még üres volt.`);
+        updateDriveStatusUI(`Szókincs betöltve (${vocabList.length} szó), alapértelmezett státusz`, "badge-pending");
+        showToast("Szókincs betöltve, a Drive státuszfájl üres volt");
       } else {
-        updateDriveStatusUI("❌ Nem sikerült a Drive fájlok betöltése", "badge-err");
-        showToast("❌ Hiba a Google Drive fájlok elérésekor. Ellenőrizd a jogosultságot!");
+        updateDriveStatusUI("Nem sikerült a Drive fájlok betöltése", "badge-err");
+        showToast("Hiba a Drive fájlok elérésekor — ellenőrizd a jogosultságot");
       }
     }
 
@@ -966,7 +1565,7 @@
 
     async function silentAutoSyncBothToDrive() {
       if (!hasValidToken()) {
-        updateDriveStatusUI("⚠️ Auto-mentés várakozik (kattints a 'Drive Belépés' gombra!)", "badge-pending");
+        updateDriveStatusUI("Automatikus mentés várakozik (lépj be a Drive-ba)", "badge-pending");
         return;
       }
 
@@ -976,7 +1575,7 @@
       }
 
       isDriveSyncInProgress = true;
-      updateDriveStatusUI("⏳ Azonnali mentés a Google Drive-ra...", "badge-pending");
+      updateDriveStatusUI("Mentés a Google Drive-ra", "badge-pending");
       try {
         const csvContent = buildVocabCSVString();
         const jsonContent = JSON.stringify(appStatus, null, 2);
@@ -990,10 +1589,10 @@
         const sName = statusMeta.name || "tanulasi_statusz.json";
         document.getElementById("savedVocabInfo").textContent = `${vName} (${formatHuDateTime(vocabMeta.modifiedTime)})`;
         document.getElementById("savedStatusInfo").textContent = `${sName} (${formatHuDateTime(statusMeta.modifiedTime)})`;
-        updateDriveStatusUI(`✅ Drive mentés kész (${formatHuDateTime(statusMeta.modifiedTime)})`, "badge-ok");
+        updateDriveStatusUI(`Mentve (${formatHuDateTime(statusMeta.modifiedTime)})`, "badge-ok");
       } catch (err) {
         console.error("Silent auto-sync error:", err);
-        updateDriveStatusUI(`❌ Drive mentés hiba: ${err.message}`, "badge-err");
+        updateDriveStatusUI(`Mentési hiba: ${err.message}`, "badge-err");
       } finally {
         isDriveSyncInProgress = false;
         if (pendingQueuedDriveSync) {
@@ -1261,7 +1860,7 @@
       if (!appStatus.todayCompletedPrimaryPass) {
         appStatus.todayCompletedPrimaryPass = true;
         saveStateLocal();
-        showToast("🎉 Napi 10 szó rögzítve! Jöhet az eheti ismétlés.");
+        showToast("Napi 10 szó rögzítve — indul az eheti ismétlés");
       }
 
       const phase2Pool = vocabList.filter(w => w.rank >= scope.weekStartRank && w.rank <= scope.weekEarlierEndRank);
@@ -1376,20 +1975,21 @@
       const scope = getDayScope();
       const reqStreak = getRequiredStreakForToday();
 
-      document.getElementById("dayBadge").textContent = `${appStatus.currentDayNumber}. NAP`;
+      document.getElementById("dayBadge").textContent = `${appStatus.currentDayNumber}. nap`;
       const phaseNames = {
-        1: scope.isSunday ? "1. Fázis: Heti 60 ismétlés" : "1. Fázis: Napi 10 új",
-        2: "2. Fázis: Eheti ismétlés",
-        3: "3. Fázis: Korábbi SRS"
+        1: scope.isSunday ? "1. fázis · Heti 60 ismétlés" : "1. fázis · Napi 10 új",
+        2: "2. fázis · Eheti ismétlés",
+        3: "3. fázis · Korábbi SRS"
       };
       document.getElementById("phaseBadge").textContent = phaseNames[currentPhase];
 
       const p1Pool = vocabList.filter(w => w.rank >= scope.startRank && w.rank <= scope.endRank);
       const p1Done = p1Pool.filter(w => w.session_streak >= reqStreak).length;
-      const pct = p1Pool.length > 0 ? Math.round((p1Done / p1Pool.length) * 100) : 0;
+      const ratio = p1Pool.length > 0 ? p1Done / p1Pool.length : 0;
       document.getElementById("queueInfo").textContent = `Napi cél: ${p1Done} / ${p1Pool.length} szó (${reqStreak}× helyes)`;
-      document.getElementById("scoreInfo").textContent = `Ma: ✅ ${appStatus.todayCorrectCount} | ❌ ${appStatus.todayWrongCount}`;
-      document.getElementById("sessionProgressFill").style.width = `${pct}%`;
+      document.getElementById("scoreOkCount").textContent = String(appStatus.todayCorrectCount);
+      document.getElementById("scoreErrCount").textContent = String(appStatus.todayWrongCount);
+      document.getElementById("sessionProgressFill").style.transform = `scaleX(${ratio})`;
 
       document.getElementById("wordRankTag").textContent = `#${currentWord.rank}`;
       document.getElementById("huPrompt").textContent = currentWord.hungarian;
@@ -1409,12 +2009,18 @@
         const btn = document.createElement("button");
         btn.className = "option-btn";
         btn.dataset.rank = opt.rank;
+        btn.setAttribute("lang", "ko");
 
         const parts = opt.korean.split("/").map(s => s.trim());
+        const mainDiv = document.createElement("div");
+        mainDiv.className = "option-kr-main";
+        mainDiv.textContent = parts[0];
+        btn.appendChild(mainDiv);
         if (parts.length > 1) {
-          btn.innerHTML = `<div class="option-kr-main">${parts[0]}</div><div class="option-kr-sub">${parts[1]}</div>`;
-        } else {
-          btn.innerHTML = `<div class="option-kr-main">${parts[0]}</div>`;
+          const subDiv = document.createElement("div");
+          subDiv.className = "option-kr-sub";
+          subDiv.textContent = parts[1];
+          btn.appendChild(subDiv);
         }
 
         btn.addEventListener("click", () => handleOptionClick(opt, btn));
@@ -1423,9 +2029,11 @@
 
       const exBox = document.getElementById("exampleBox");
       exBox.classList.add("hidden-placeholder");
-      document.getElementById("exampleKr").textContent = "Válassz egy koreai szót fent!";
-      document.getElementById("exampleHu").textContent = "A válasz után megjelenik és megszólal a példamondat.";
-      document.getElementById("ttsHintBadge").style.display = "none";
+      const exKrEl = document.getElementById("exampleKr");
+      exKrEl.setAttribute("lang", "hu");
+      exKrEl.textContent = "Válassz egy koreai szót";
+      document.getElementById("exampleHu").textContent = "A válasz után megjelenik a példamondat és elindul a kiejtés";
+      document.getElementById("ttsHintBadge").classList.remove("visible");
 
       const nextBtn = document.getElementById("nextBtn");
       nextBtn.disabled = true;
@@ -1483,11 +2091,23 @@
 
       const exBox = document.getElementById("exampleBox");
       exBox.classList.remove("hidden-placeholder");
-      document.getElementById("exampleKr").textContent = currentWord.example_kr;
+      const exKrEl = document.getElementById("exampleKr");
+      exKrEl.setAttribute("lang", "ko");
+      exKrEl.textContent = currentWord.example_kr;
       document.getElementById("exampleHu").textContent = currentWord.example_hu;
-      document.getElementById("ttsHintBadge").style.display = "block";
+      document.getElementById("ttsHintBadge").classList.add("visible");
 
-      document.getElementById("scoreInfo").textContent = `Ma: ✅ ${appStatus.todayCorrectCount} | ❌ ${appStatus.todayWrongCount}`;
+      document.getElementById("scoreOkCount").textContent = String(appStatus.todayCorrectCount);
+      document.getElementById("scoreErrCount").textContent = String(appStatus.todayWrongCount);
+
+      const scope = getDayScope();
+      const reqStreak = getRequiredStreakForToday();
+      const p1Pool = vocabList.filter(w => w.rank >= scope.startRank && w.rank <= scope.endRank);
+      const p1Done = p1Pool.filter(w => w.session_streak >= reqStreak).length;
+      const ratio = p1Pool.length > 0 ? p1Done / p1Pool.length : 0;
+      document.getElementById("queueInfo").textContent = `Napi cél: ${p1Done} / ${p1Pool.length} szó (${reqStreak}× helyes)`;
+      document.getElementById("sessionProgressFill").style.transform = `scaleX(${ratio})`;
+
       renderDashboard();
 
       document.getElementById("nextBtn").disabled = false;
@@ -1502,16 +2122,15 @@
       const prevBtn = document.getElementById("prevDayBtn");
       if (prevBtn) {
         prevBtn.disabled = appStatus.currentDayNumber <= 1;
-        prevBtn.style.opacity = appStatus.currentDayNumber <= 1 ? "0.45" : "1";
       }
-      document.getElementById("statDays").textContent = `${appStatus.totalDaysStudied} nap (${appStatus.currentDayNumber}. lecke)`;
-      document.getElementById("statDayScope").textContent = `Aktuális blokk: ${scope.startRank}–${scope.endRank}. szó`;
+      document.getElementById("statDays").textContent = `${appStatus.totalDaysStudied} nap`;
+      document.getElementById("statDayScope").textContent = `${appStatus.currentDayNumber}. lecke · ${scope.startRank}–${scope.endRank}. szó`;
 
       document.getElementById("statAsked").textContent = `${appStatus.todayAskedCount} / ${appStatus.totalAskedCount}`;
 
       const masteredCount = vocabList.filter(w => w.status === "mastered").length;
-      document.getElementById("statMastered").textContent = `${masteredCount} db`;
-      document.getElementById("statTotalVocab").textContent = `${vocabList.length} elérhető szóból`;
+      document.getElementById("statMastered").textContent = `${masteredCount}`;
+      document.getElementById("statTotalVocab").textContent = `${vocabList.length} szóból`;
 
       const totalAttempts = appStatus.totalCorrectCount + appStatus.totalWrongCount;
       const eff = totalAttempts > 0 ? Math.round((appStatus.totalCorrectCount / totalAttempts) * 100) : 0;
@@ -1520,28 +2139,41 @@
       const reviewedWords = vocabList.filter(w => w.avg_response_ms > 0);
       if (reviewedWords.length > 0) {
         const avgMs = reviewedWords.reduce((acc, w) => acc + w.avg_response_ms, 0) / reviewedWords.length;
-        document.getElementById("statAvgSpeed").textContent = `Átl. válaszidő: ${(avgMs / 1000).toFixed(1)} mp`;
+        document.getElementById("statAvgSpeed").textContent = `Átlagidő: ${(avgMs / 1000).toFixed(1)} mp`;
+      } else {
+        document.getElementById("statAvgSpeed").textContent = "Átlagidő: —";
       }
 
       const hardListEl = document.getElementById("hardWordsList");
+      const hardMetaEl = document.getElementById("hardWordsMeta");
       const practiced = vocabList.filter(w => w.reps > 0);
       practiced.sort((a, b) => (b.lapses - a.lapses) || (b.reps - a.reps));
       const topHard = practiced.slice(0, 6);
 
+      if (hardMetaEl) {
+        hardMetaEl.textContent = practiced.length > 0 ? `Top ${topHard.length} · ${practiced.length} gyakorolt` : "Hibaarány";
+      }
+
       if (topHard.length === 0) {
-        hardListEl.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">Még nincs elég adat. Kezdd el a gyakorlást!</div>`;
+        hardListEl.innerHTML = `<div class="hard-empty">Még nincs elég adat a rangsorhoz</div>`;
       } else {
-        hardListEl.innerHTML = topHard.map(w => `
-          <div class="hard-item">
-            <div>
-              <span class="hard-item-kr">${w.korean}</span>
-              <span style="color:var(--text-muted); margin-left:6px;">(${w.hungarian})</span>
+        hardListEl.innerHTML = topHard.map(w => {
+          const errPct = w.reps > 0 ? Math.min(100, Math.round((w.lapses / w.reps) * 100)) : 0;
+          return `
+            <div class="hard-item">
+              <div class="hard-item-words">
+                <span class="hard-item-kr" lang="ko">${w.korean}</span>
+                <span class="hard-item-hu">${w.hungarian}</span>
+              </div>
+              <div class="hard-bar-track" aria-hidden="true">
+                <div class="hard-bar-fill" style="width:${errPct}%"></div>
+              </div>
+              <div class="hard-item-metrics">
+                <span>${w.reps}×</span><span class="hard-item-lapses">${w.lapses} hiba</span>
+              </div>
             </div>
-            <div style="font-weight:700; font-size:0.78rem;">
-              🔁 ${w.reps}× | ❌ ${w.lapses}
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
     }
 
@@ -1581,7 +2213,7 @@
         return;
       }
 
-      updateDriveStatusUI("⏳ Szókincsfájl felülírása a Google Drive-on...", "badge-pending");
+      updateDriveStatusUI("Szókincsfájl mentése a Drive-ra", "badge-pending");
       try {
         const updatedMeta = await overwriteDriveFile(
           DRIVE_VOCAB_FILE_ID,
@@ -1590,12 +2222,12 @@
         );
         const vName = updatedMeta.name || "koreai_1000_szokincs_srs.csv";
         document.getElementById("savedVocabInfo").textContent = `${vName} (${formatHuDateTime(updatedMeta.modifiedTime)})`;
-        updateDriveStatusUI("✅ Szókincsfájl sikeresen mentve a Drive-ra!", "badge-ok");
-        showToast("✅ Szókincsfájl sikeresen felülírva a Google Drive-on!");
+        updateDriveStatusUI("Szókincsfájl mentve a Drive-ra", "badge-ok");
+        showToast("Szókincsfájl mentve a Drive-ra és helyben");
       } catch (err) {
         console.error("Drive CSV save error:", err);
-        updateDriveStatusUI("❌ Hiba a szókincsfájl Drive mentésekor", "badge-err");
-        showToast("❌ Sikertelen Drive mentés (helyi CSV letöltve).");
+        updateDriveStatusUI("Hiba a szókincsfájl mentésekor", "badge-err");
+        showToast("Drive mentés sikertelen (helyi CSV letöltve)");
       }
     }
 
@@ -1611,7 +2243,7 @@
         return;
       }
 
-      updateDriveStatusUI("⏳ Státuszfájl felülírása a Google Drive-on...", "badge-pending");
+      updateDriveStatusUI("Státuszfájl mentése a Drive-ra", "badge-pending");
       try {
         const updatedMeta = await overwriteDriveFile(
           DRIVE_STATUS_FILE_ID,
@@ -1620,12 +2252,12 @@
         );
         const sName = updatedMeta.name || "tanulasi_statusz.json";
         document.getElementById("savedStatusInfo").textContent = `${sName} (${formatHuDateTime(updatedMeta.modifiedTime)})`;
-        updateDriveStatusUI("✅ Státuszfájl sikeresen mentve a Drive-ra!", "badge-ok");
-        showToast("✅ Státuszfájl sikeresen felülírva a Google Drive-on!");
+        updateDriveStatusUI("Státuszfájl mentve a Drive-ra", "badge-ok");
+        showToast("Státuszfájl mentve a Drive-ra és helyben");
       } catch (err) {
         console.error("Drive JSON save error:", err);
-        updateDriveStatusUI("❌ Hiba a státuszfájl Drive mentésekor", "badge-err");
-        showToast("❌ Sikertelen Drive mentés (helyi JSON letöltve).");
+        updateDriveStatusUI("Hiba a státuszfájl mentésekor", "badge-err");
+        showToast("Drive mentés sikertelen (helyi JSON letöltve)");
       }
     }
 
@@ -1683,15 +2315,18 @@
     // =========================================================================
     // 9. THEME, VOICE & EVENT LISTENERS
     // =========================================================================
+    const ICON_MOON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const ICON_SUN = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
     function applyTheme() {
       const html = document.documentElement;
       const btn = document.getElementById("themeToggleBtn");
       if (appStatus.settings.darkMode) {
         html.classList.add("dark");
-        btn.textContent = "🌙";
+        btn.innerHTML = ICON_MOON;
       } else {
         html.classList.remove("dark");
-        btn.textContent = "☀️";
+        btn.innerHTML = ICON_SUN;
       }
     }
 
@@ -1715,12 +2350,26 @@
       loadAllFromGoogleDrive();
     });
 
-    document.getElementById("questionCard").addEventListener("click", () => {
+    const questionCardEl = document.getElementById("questionCard");
+    questionCardEl.addEventListener("click", () => {
       if (currentWord) speakText(currentWord.hungarian, "hu-HU");
     });
+    questionCardEl.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && currentWord) {
+        e.preventDefault();
+        speakText(currentWord.hungarian, "hu-HU");
+      }
+    });
 
-    document.getElementById("exampleBox").addEventListener("click", () => {
+    const exampleBoxEl = document.getElementById("exampleBox");
+    exampleBoxEl.addEventListener("click", () => {
       if (answeredCurrent && currentWord) {
+        speakText(currentWord.example_kr, "ko-KR");
+      }
+    });
+    exampleBoxEl.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && answeredCurrent && currentWord) {
+        e.preventDefault();
         speakText(currentWord.example_kr, "ko-KR");
       }
     });
@@ -1733,7 +2382,7 @@
       appStatus.settings.koreanVoiceOnly = !appStatus.settings.koreanVoiceOnly;
       updateVoiceBtnUI();
       saveStateLocal();
-      showToast(appStatus.settings.koreanVoiceOnly ? "🔇 Csak koreai hang aktív" : "🔊 Magyar + Koreai hang aktív");
+      showToast(appStatus.settings.koreanVoiceOnly ? "Csak koreai hang aktív" : "Magyar és koreai hang aktív");
     });
 
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
@@ -1744,7 +2393,7 @@
 
     document.getElementById("prevDayBtn").addEventListener("click", () => {
       if (appStatus.currentDayNumber <= 1) {
-        showToast("⚠️ Már az 1. tanulási napon vagy!");
+        showToast("Már az 1. tanulási napon vagy");
         return;
       }
       appStatus.currentDayNumber -= 1;
@@ -1756,7 +2405,7 @@
       silentAutoSyncBothToDrive();
       renderDashboard();
       renderQuestion();
-      showToast(`📅 Visszaléptél a(z) ${appStatus.currentDayNumber}. tanulási napra!`);
+      showToast(`${appStatus.currentDayNumber}. tanulási nap betöltve`);
     });
 
     document.getElementById("advanceDayBtn").addEventListener("click", () => {
@@ -1769,11 +2418,21 @@
       silentAutoSyncBothToDrive();
       renderDashboard();
       renderQuestion();
-      showToast(`📅 ${appStatus.currentDayNumber}. tanulási nap elindítva!`);
+      showToast(`${appStatus.currentDayNumber}. tanulási nap elindítva`);
     });
 
     document.getElementById("exportCsvBtn").addEventListener("click", saveVocabToDriveAndLocal);
     document.getElementById("exportStatusBtn").addEventListener("click", saveStatusToDriveAndLocal);
+
+    document.querySelectorAll('label.action-btn[for]').forEach(lbl => {
+      lbl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const targetInput = document.getElementById(lbl.getAttribute("for"));
+          if (targetInput) targetInput.click();
+        }
+      });
+    });
 
     document.getElementById("importCsvInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
@@ -1786,10 +2445,10 @@
           saveStateLocal();
           renderDashboard();
           renderQuestion();
-          document.getElementById("loadedVocabInfo").textContent = `${file.name} (Helyi: ${formatHuDateTime(new Date().toISOString())})`;
-          showToast(`✅ ${parsed.length} szó betöltve a helyi CSV fájlból!`);
+          document.getElementById("loadedVocabInfo").textContent = `${file.name} (${formatHuDateTime(new Date().toISOString())})`;
+          showToast(`${parsed.length} szó betöltve a helyi CSV fájlból`);
         } else {
-          showToast("❌ Nem sikerült beolvasni a CSV fájlt.");
+          showToast("Nem sikerült beolvasni a CSV fájlt");
         }
       };
       reader.readAsText(file, "UTF-8");
@@ -1808,10 +2467,10 @@
           saveStateLocal();
           renderDashboard();
           renderQuestion();
-          document.getElementById("loadedStatusInfo").textContent = `${file.name} (Helyi: ${formatHuDateTime(new Date().toISOString())})`;
-          showToast("✅ Tanulási státusz betöltve a helyi JSON fájlból!");
+          document.getElementById("loadedStatusInfo").textContent = `${file.name} (${formatHuDateTime(new Date().toISOString())})`;
+          showToast("Tanulási státusz betöltve a helyi JSON fájlból");
         } catch (err) {
-          showToast("❌ Hibás JSON státusz fájl.");
+          showToast("Hibás JSON státusz fájl");
         }
       };
       reader.readAsText(file, "UTF-8");
